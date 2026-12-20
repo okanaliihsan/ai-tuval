@@ -7,7 +7,7 @@ Kullanıcı giriş yapar ve **bomboş bir tuvalle** karşılaşır. Ne istediği
 | | |
 |---|---|
 | **Canlı link** | https://okanaliihsan.github.io/ai-tuval/ |
-| **Demo videosu** | `https://youtu.be/VIDEO_ID` ← *YouTube (Liste dışı) linkini ekle* |
+| **Demo videosu** | https://youtu.be/EIPdybXoqx8 |
 | **LLM** | Claude API (`claude-haiku-5-5`, `temperature: 0`, araç çağrısıyla JSON) + anahtarsız yerel mod |
 | **Yayın** | GitHub Pages (statik, sunucu yok) |
 

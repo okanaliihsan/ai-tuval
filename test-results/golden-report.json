@@ -1,0 +1,78 @@
+{
+  "yerel": {
+    "passed": 12,
+    "total": 12,
+    "results": [
+      {
+        "intent": "Final sınavıma 15 Ocak saat 9'da geri sayım koy",
+        "ok": true,
+        "type": "countdown",
+        "why": ""
+      },
+      {
+        "intent": "Bugünkü yapılacaklarım: rapor yaz, spor, market",
+        "ok": true,
+        "type": "todo",
+        "why": ""
+      },
+      {
+        "intent": "İstanbul hava durumu",
+        "ok": true,
+        "type": "weather",
+        "why": ""
+      },
+      {
+        "intent": "Tokyo saati",
+        "ok": true,
+        "type": "clock",
+        "why": ""
+      },
+      {
+        "intent": "Not al: pazartesi hocaya ödevi sor",
+        "ok": true,
+        "type": "note",
+        "why": ""
+      },
+      {
+        "intent": "github.com ve youtube linklerimi koy",
+        "ok": true,
+        "type": "link",
+        "why": ""
+      },
+      {
+        "intent": "Bu haftaki çalışma saatlerim grafiği: pzt 2, salı 3, çarşamba 1, perşembe 4",
+        "ok": true,
+        "type": "chart",
+        "why": ""
+      },
+      {
+        "intent": "Ankara'da hava nasıl",
+        "ok": true,
+        "type": "weather",
+        "why": ""
+      },
+      {
+        "intent": "Yılbaşına geri sayım",
+        "ok": true,
+        "type": "countdown",
+        "why": ""
+      },
+      {
+        "intent": "Alışveriş listesi: süt, ekmek, yumurta",
+        "ok": true,
+        "type": "todo",
+        "why": ""
+      },
+      {
+        "intent": "geri sayıma ilerleme çubuğu ekle",
+        "ok": true,
+        "why": ""
+      },
+      {
+        "intent": "hava durumu kutusunu sil",
+        "ok": true,
+        "why": ""
+      }
+    ]
+  }
+}

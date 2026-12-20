@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>tuval. — seninle şekillenen sayfa</title>
+  <meta name="description" content="Boş bir tuval. Ne istediğini söyle, Claude onu bir kutuya dönüştürsün.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23161412'/><rect x='7' y='7' width='8' height='8' rx='2' fill='%23ff5a1f'/><rect x='17' y='7' width='8' height='18' rx='2' fill='%23f4efe6'/><rect x='7' y='17' width='8' height='8' rx='2' fill='%23f4efe6'/></svg>">
+</head>
+<body>
+  <!-- GİRİŞ -->
+  <section id="login-view" class="view login-view">
+    <div class="login-card">
+      <div class="brand">tuval<span>.</span></div>
+      <p class="tagline">Boş bir sayfa. Ne istediğini söyle,<br>sayfa seninle şekillensin.</p>
+      <form id="login-form" novalidate>
+        <label>Kullanıcı adı
+          <input id="login-user" name="username" autocomplete="username" required minlength="3" maxlength="24">
+        </label>
+        <label>Parola
+          <input id="login-pass" name="password" type="password" autocomplete="current-password" required minlength="4">
+        </label>
+        <div class="login-actions">
+          <button type="submit" class="btn-primary" id="login-btn">Giriş yap</button>
+          <button type="button" class="btn-ghost" id="register-btn">Hesap oluştur</button>
+        </div>
+        <p id="login-error" class="form-error" role="alert"></p>
+      </form>
+      <p class="fineprint">Yerel oturum: hesabın ve tuvalin yalnızca bu tarayıcıda saklanır. Her kullanıcı yalnızca kendi tuvalini görür.</p>
+    </div>
+  </section>
+
+  <!-- UYGULAMA -->
+  <section id="app-view" class="view app-view" hidden>
+    <header class="topbar">
+      <div class="brand small">tuval<span>.</span></div>
+      <button id="mode-pill" class="mode-pill" type="button" title="Ayarları aç"></button>
+      <div class="topbar-right">
+        <span id="user-name" class="user-name"></span>
+        <button id="settings-btn" class="btn-ghost small" type="button">Ayarlar</button>
+        <button id="logout-btn" class="btn-ghost small" type="button">Çıkış</button>
+      </div>
+    </header>
+
+    <main class="canvas-wrap">
+      <div id="canvas" class="canvas" aria-label="Tuval">
+        <div id="empty-hint" class="empty-hint">
+          <p class="empty-big">Tuvalin bomboş.</p>
+          <p>Aşağıya ne görmek istediğini yaz ya da söyle.<br>Her istek bir kutuya dönüşür; beğenirsen sabitlenir.</p>
+        </div>
+      </div>
+    </main>
+
+    <div class="dock">
+      <div id="confirm-bar" class="confirm-bar" hidden role="dialog" aria-live="polite">
+        <span id="confirm-text">Saklayayım mı?</span>
+        <div class="confirm-actions">
+          <button id="confirm-yes" class="btn-primary" type="button">Evet</button>
+          <button id="confirm-no" class="btn-ghost" type="button">Hayır</button>
+        </div>
+      </div>
+      <div id="assistant-msg" class="assistant-msg" hidden></div>
+      <div id="suggestions" class="suggestions"></div>
+      <form id="intent-form" class="intent-form">
+        <button type="button" id="target-chip" class="target-chip" hidden title="Hedefi kaldır"></button>
+        <input id="intent-input" placeholder="Ne görmek istersin? Örn: Final sınavıma geri sayım koy" autocomplete="off" maxlength="1000" aria-label="İsteğin">
+        <button type="button" id="mic-btn" class="icon-btn" title="Sesle söyle" aria-label="Sesle söyle" hidden>
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11h-2Z"/></svg>
+        </button>
+        <button type="submit" id="send-btn" class="btn-primary">Gönder</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- AYARLAR -->
+  <dialog id="settings-dialog" class="settings">
+    <form method="dialog" id="settings-form">
+      <h2>Ayarlar</h2>
+      <fieldset>
+        <legend>Niyet çözücü</legend>
+        <label class="radio"><input type="radio" name="mode" value="claude"> Claude (önerilen)</label>
+        <label class="radio"><input type="radio" name="mode" value="local"> Yerel mod (anahtarsız, kural tabanlı)</label>
+      </fieldset>
+      <label>Claude API anahtarı
+        <input id="api-key" type="password" placeholder="sk-ant-…" autocomplete="off" spellcheck="false">
+      </label>
+      <p class="fineprint">Anahtar yalnızca bu tarayıcıda (localStorage) durur ve doğrudan api.anthropic.com'a gönderilir. Hiçbir sunucuya ya da repoya gitmez.</p>
+      <label>Model
+        <select id="model-select"></select>
+      </label>
+      <div class="settings-actions">
+        <button type="button" id="clear-canvas" class="btn-danger">Tuvali temizle</button>
+        <span class="grow"></span>
+        <button value="cancel" class="btn-ghost">Vazgeç</button>
+        <button value="save" id="settings-save" class="btn-primary">Kaydet</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toasts" class="toasts" aria-live="assertive"></div>
+  <noscript>Bu uygulama JavaScript gerektirir.</noscript>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

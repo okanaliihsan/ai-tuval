@@ -1,0 +1,14 @@
+{
+  "name": "ai-tuval",
+  "version": "1.0.0",
+  "description": "AI-native tuval: boş bir sayfa, kullanıcının niyetiyle şekillenen kutular (YZM301 bonus ödevi)",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "start": "python3 -m http.server 8080",
+    "test": "TZ=Europe/Istanbul node --test tests/schema.test.mjs tests/golden.test.mjs",
+    "test:llm": "TZ=Europe/Istanbul node --test tests/golden.test.mjs",
+    "test:e2e": "python3 tests/e2e_test.py"
+  },
+  "license": "MIT"
+}

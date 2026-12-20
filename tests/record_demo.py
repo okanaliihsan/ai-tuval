@@ -161,6 +161,7 @@ def main():
 
         cap("9 · Sayfayı yeniliyorum (F5)…", 1200)
         page.reload()
+        page.evaluate("window.scrollTo(0, 0)")
         page.wait_for_timeout(500)
         cap("Kutular aynı yerde ve aynı boyutta duruyor ✔", 2600)
 

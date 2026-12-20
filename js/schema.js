@@ -14,7 +14,7 @@ export const DEFAULT_SIZE = {
   countdown: [4, 2],
   link: [3, 2],
   clock: [3, 2],
-  weather: [3, 2],
+  weather: [4, 2],
   chart: [4, 3],
 };
 

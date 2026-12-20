@@ -6,7 +6,7 @@ Kullanıcı giriş yapar ve **bomboş bir tuvalle** karşılaşır. Ne istediği
 
 | | |
 |---|---|
-| **Canlı link** | `https://okanaliihsan.github.io/ai-tuval/` ← *yayınladıktan sonra güncelle* |
+| **Canlı link** | https://okanaliihsan.github.io/ai-tuval/ |
 | **Demo videosu** | `https://youtu.be/VIDEO_ID` ← *YouTube (Liste dışı) linkini ekle* |
 | **LLM** | Claude API (`claude-haiku-5-5`, `temperature: 0`, araç çağrısıyla JSON) + anahtarsız yerel mod |
 | **Yayın** | GitHub Pages (statik, sunucu yok) |
@@ -126,6 +126,7 @@ npm test               # şema + golden set (yerel çözücü). Claude testi ana
 ANTHROPIC_API_KEY=sk-ant-... npm run test:llm   # golden seti gerçek Claude ile dener
 pip install playwright pillow && python3 -m playwright install chromium
 npm run test:e2e       # uçtan uca tarayıcı testi + ekran görüntüleri + görsel snapshot
+python3 tests/record_demo.py   # demo videosunu otomatik çeker (test-results/demo.webm)
 ```
 
 ### Determinizm

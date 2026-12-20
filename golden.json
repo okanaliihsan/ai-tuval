@@ -5,68 +5,267 @@
   "cases": [
     {
       "intent": "Final sınavıma 15 Ocak saat 9'da geri sayım koy",
-      "expected": { "type": "countdown", "title": "Final sınavı", "w": 4, "h": 2, "props": { "target": "2027-01-15T09:00", "showProgress": false } },
-      "check": { "props.target": "2027-01-15T09:00" }
+      "expected": {
+        "type": "countdown",
+        "title": "Final sınavı",
+        "w": 4,
+        "h": 2,
+        "props": {
+          "target": "2027-01-15T09:00",
+          "showProgress": false
+        }
+      },
+      "check": {
+        "props.target": "2027-01-15T09:00"
+      }
     },
     {
       "intent": "Bugünkü yapılacaklarım: rapor yaz, spor, market",
-      "expected": { "type": "todo", "title": "Bugünkü yapılacaklar", "w": 3, "h": 3, "props": { "items": [ { "text": "rapor yaz", "done": false }, { "text": "spor", "done": false }, { "text": "market", "done": false } ] } },
-      "check": { "props.items.length": 3 }
+      "expected": {
+        "type": "todo",
+        "title": "Bugünkü yapılacaklar",
+        "w": 3,
+        "h": 3,
+        "props": {
+          "items": [
+            {
+              "text": "rapor yaz",
+              "done": false
+            },
+            {
+              "text": "spor",
+              "done": false
+            },
+            {
+              "text": "market",
+              "done": false
+            }
+          ]
+        }
+      },
+      "check": {
+        "props.items.length": 3
+      }
     },
     {
       "intent": "İstanbul hava durumu",
-      "expected": { "type": "weather", "title": "İstanbul hava durumu", "w": 3, "h": 2, "props": { "city": "İstanbul", "units": "celsius" } },
-      "check": { "props.city": "İstanbul" }
+      "expected": {
+        "type": "weather",
+        "title": "İstanbul hava durumu",
+        "w": 4,
+        "h": 2,
+        "props": {
+          "city": "İstanbul",
+          "units": "celsius"
+        }
+      },
+      "check": {
+        "props.city": "İstanbul"
+      }
     },
     {
       "intent": "Tokyo saati",
-      "expected": { "type": "clock", "title": "Tokyo saati", "w": 3, "h": 2, "props": { "timezone": "Asia/Tokyo", "label": "Tokyo", "showSeconds": false } },
-      "check": { "props.timezone": "Asia/Tokyo" }
+      "expected": {
+        "type": "clock",
+        "title": "Tokyo saati",
+        "w": 3,
+        "h": 2,
+        "props": {
+          "timezone": "Asia/Tokyo",
+          "label": "Tokyo",
+          "showSeconds": false
+        }
+      },
+      "check": {
+        "props.timezone": "Asia/Tokyo"
+      }
     },
     {
       "intent": "Not al: pazartesi hocaya ödevi sor",
-      "expected": { "type": "note", "title": "Not", "w": 3, "h": 2, "props": { "text": "pazartesi hocaya ödevi sor", "color": "yellow" } },
+      "expected": {
+        "type": "note",
+        "title": "Not",
+        "w": 3,
+        "h": 2,
+        "props": {
+          "text": "pazartesi hocaya ödevi sor",
+          "color": "yellow"
+        }
+      },
       "check": {}
     },
     {
       "intent": "github.com ve youtube linklerimi koy",
-      "expected": { "type": "link", "title": "Bağlantılarım", "w": 3, "h": 2, "props": { "links": [ { "label": "GitHub", "url": "https://github.com/" }, { "label": "YouTube", "url": "https://www.youtube.com/" } ] } },
-      "check": { "props.links.length": 2 }
+      "expected": {
+        "type": "link",
+        "title": "Bağlantılarım",
+        "w": 3,
+        "h": 2,
+        "props": {
+          "links": [
+            {
+              "label": "GitHub",
+              "url": "https://github.com/"
+            },
+            {
+              "label": "YouTube",
+              "url": "https://www.youtube.com/"
+            }
+          ]
+        }
+      },
+      "check": {
+        "props.links.length": 2
+      }
     },
     {
       "intent": "Bu haftaki çalışma saatlerim grafiği: pzt 2, salı 3, çarşamba 1, perşembe 4",
-      "expected": { "type": "chart", "title": "Çalışma saatlerim", "w": 4, "h": 3, "props": { "kind": "bar", "labels": ["pzt", "salı", "çarşamba", "perşembe"], "values": [2, 3, 1, 4], "unit": "saat" } },
-      "check": { "props.values": [2, 3, 1, 4] }
+      "expected": {
+        "type": "chart",
+        "title": "Çalışma saatlerim",
+        "w": 4,
+        "h": 3,
+        "props": {
+          "kind": "bar",
+          "labels": [
+            "pzt",
+            "salı",
+            "çarşamba",
+            "perşembe"
+          ],
+          "values": [
+            2,
+            3,
+            1,
+            4
+          ],
+          "unit": "saat"
+        }
+      },
+      "check": {
+        "props.values": [
+          2,
+          3,
+          1,
+          4
+        ]
+      }
     },
     {
       "intent": "Ankara'da hava nasıl",
-      "expected": { "type": "weather", "title": "Ankara hava durumu", "w": 3, "h": 2, "props": { "city": "Ankara", "units": "celsius" } },
-      "check": { "props.city": "Ankara" }
+      "expected": {
+        "type": "weather",
+        "title": "Ankara hava durumu",
+        "w": 4,
+        "h": 2,
+        "props": {
+          "city": "Ankara",
+          "units": "celsius"
+        }
+      },
+      "check": {
+        "props.city": "Ankara"
+      }
     },
     {
       "intent": "Yılbaşına geri sayım",
-      "expected": { "type": "countdown", "title": "Yılbaşı", "w": 4, "h": 2, "props": { "target": "2027-01-01T00:00", "showProgress": false } },
-      "check": { "props.target": "2027-01-01T00:00" }
+      "expected": {
+        "type": "countdown",
+        "title": "Yılbaşı",
+        "w": 4,
+        "h": 2,
+        "props": {
+          "target": "2027-01-01T00:00",
+          "showProgress": false
+        }
+      },
+      "check": {
+        "props.target": "2027-01-01T00:00"
+      }
     },
     {
       "intent": "Alışveriş listesi: süt, ekmek, yumurta",
-      "expected": { "type": "todo", "title": "Alışveriş listesi", "w": 3, "h": 3, "props": { "items": [ { "text": "süt", "done": false }, { "text": "ekmek", "done": false }, { "text": "yumurta", "done": false } ] } },
-      "check": { "props.items.length": 3 }
+      "expected": {
+        "type": "todo",
+        "title": "Alışveriş listesi",
+        "w": 3,
+        "h": 3,
+        "props": {
+          "items": [
+            {
+              "text": "süt",
+              "done": false
+            },
+            {
+              "text": "ekmek",
+              "done": false
+            },
+            {
+              "text": "yumurta",
+              "done": false
+            }
+          ]
+        }
+      },
+      "check": {
+        "props.items.length": 3
+      }
     }
   ],
   "edits": [
     {
       "intent": "geri sayıma ilerleme çubuğu ekle",
-      "canvas": [ { "id": "w_final", "type": "countdown", "title": "Final sınavı", "x": 0, "y": 0, "w": 4, "h": 2, "props": { "target": "2027-01-15T09:00", "showProgress": false } } ],
+      "canvas": [
+        {
+          "id": "w_final",
+          "type": "countdown",
+          "title": "Final sınavı",
+          "x": 0,
+          "y": 0,
+          "w": 4,
+          "h": 2,
+          "props": {
+            "target": "2027-01-15T09:00",
+            "showProgress": false
+          }
+        }
+      ],
       "expectedAction": "update",
       "targetId": "w_final",
-      "check": { "widget.props.showProgress": true, "widget.props.target": "2027-01-15T09:00" }
+      "check": {
+        "widget.props.showProgress": true,
+        "widget.props.target": "2027-01-15T09:00"
+      }
     },
     {
       "intent": "hava durumu kutusunu sil",
       "canvas": [
-        { "id": "w_note", "type": "note", "title": "Not", "x": 0, "y": 0, "w": 3, "h": 2, "props": { "text": "merhaba", "color": "yellow" } },
-        { "id": "w_wx", "type": "weather", "title": "İstanbul hava durumu", "x": 3, "y": 0, "w": 3, "h": 2, "props": { "city": "İstanbul", "units": "celsius" } }
+        {
+          "id": "w_note",
+          "type": "note",
+          "title": "Not",
+          "x": 0,
+          "y": 0,
+          "w": 3,
+          "h": 2,
+          "props": {
+            "text": "merhaba",
+            "color": "yellow"
+          }
+        },
+        {
+          "id": "w_wx",
+          "type": "weather",
+          "title": "İstanbul hava durumu",
+          "x": 3,
+          "y": 0,
+          "w": 3,
+          "h": 2,
+          "props": {
+            "city": "İstanbul",
+            "units": "celsius"
+          }
+        }
       ],
       "expectedAction": "delete",
       "targetId": "w_wx",
